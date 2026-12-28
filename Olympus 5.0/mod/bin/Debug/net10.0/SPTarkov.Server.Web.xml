@@ -1,0 +1,1332 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>SPTarkov.Server.Web</name>
+    </assembly>
+    <members>
+        <member name="T:SPTarkov.Server.Web.AllowStartingPasswordAttribute">
+            <summary>
+                Keeps a page open to users who still have to change their starting password
+            </summary>
+        </member>
+        <member name="T:SPTarkov.Server.Web.Components.Auth.PageGate">
+            <summary>
+                Applies <see cref="T:SPTarkov.Server.Web.PageAccess"/> when Blazor moves between pages without a new request
+            </summary>
+        </member>
+        <member name="P:SPTarkov.Server.Web.Components.Configs.ConfigPresetManager.OnOpenInEditor">
+            <summary>
+                Open the editor on a preset. An empty config id keeps the config the editor shows
+            </summary>
+        </member>
+        <member name="P:SPTarkov.Server.Web.Components.Configs.ConfigPresetManager.OnPresetsChanged">
+            <summary>
+                Raised after any change that can alter runtime configs or the preset list
+            </summary>
+        </member>
+        <member name="T:SPTarkov.Server.Web.Components.Configs.ConfigStructuredEditor">
+            <summary>
+                Config editor that shows one section at a time, with its values as fields and its nested objects as links
+            </summary>
+        </member>
+        <member name="P:SPTarkov.Server.Web.Components.Configs.ConfigStructuredEditor.Original">
+            <summary>
+                JSON as it was loaded, used to mark and reset edited values. Null hides the markers
+            </summary>
+        </member>
+        <member name="P:SPTarkov.Server.Web.Components.Configs.ConfigStructuredEditor.PresetPatch">
+            <summary>
+                Keys the edited preset sets in this config. Null when no preset is being edited
+            </summary>
+        </member>
+        <member name="P:SPTarkov.Server.Web.Components.Configs.ConfigStructuredEditor.PresetBase">
+            <summary>
+                The config without the edited preset, shown as the value a preset key replaces
+            </summary>
+        </member>
+        <member name="P:SPTarkov.Server.Web.Components.Configs.ConfigStructuredEditor.PresetOnly">
+            <summary>
+                Hide everything the edited preset does not set and that has not been edited
+            </summary>
+        </member>
+        <member name="P:SPTarkov.Server.Web.Components.Configs.ConfigJsonField.Key">
+            <summary>
+                Property name or [index] of the value in its parent
+            </summary>
+        </member>
+        <member name="P:SPTarkov.Server.Web.Components.Configs.ConfigJsonField.Original">
+            <summary>
+                Value the editor was loaded with, for the edited marker and reset
+            </summary>
+        </member>
+        <member name="P:SPTarkov.Server.Web.Components.Configs.ConfigJsonField.InPresetMode">
+            <summary>
+                True while a preset is being edited
+            </summary>
+        </member>
+        <member name="P:SPTarkov.Server.Web.Components.Configs.ConfigJsonField.PresetChip">
+            <summary>
+                Name of the edited preset when it sets this value
+            </summary>
+        </member>
+        <member name="P:SPTarkov.Server.Web.Components.Configs.ConfigJsonField.BaseValue">
+            <summary>
+                Value without the edited preset
+            </summary>
+        </member>
+        <member name="P:SPTarkov.Server.Web.Components.Configs.ConfigJsonField.Location">
+            <summary>
+                Where the field lives, shown in search results
+            </summary>
+        </member>
+        <member name="P:SPTarkov.Server.Web.Components.Database.DatabaseBrowserTable.Compact">
+            <summary>
+                Hide the id column to leave room beside an open record
+            </summary>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Components.Database.DatabaseBrowserTable.ScrollToRowAsync(System.String)">
+            <summary>
+                Scroll to a row, also when virtual scrolling has not rendered it yet
+            </summary>
+            <param name="rowId">Id of the row</param>
+        </member>
+        <member name="P:SPTarkov.Server.Web.Components.Database.DatabaseDetailSectionView.Resolve">
+            <summary>
+                Finds the record behind an id that is shown as a plain value
+            </summary>
+        </member>
+        <member name="T:SPTarkov.Server.Web.IModBlazorMetadata">
+             <summary>
+             This interface is used as a metadata marker to identify mod assemblies that integrate with Blazor or MVC.
+             </summary>
+             <remarks>
+             Implementing this interface signals to the SPT Server to:
+             <list type="bullet">
+               <item>
+                 <description>Link the mod's <c>wwwroot</c> directory, enabling serving of static web assets (CSS, JS, etc.).</description>
+               </item>
+               <item>
+                 <description>Register the mod's Blazor components and pages for routing within the SPT Server.</description>
+               </item>
+               <item>
+                 <description>Register the mod's MVC controllers for use as APIs where necessary.</description>
+               </item>
+             </list>
+            
+             </remarks>
+        </member>
+        <member name="P:SPTarkov.Server.Web.IModBlazorMetadata.WWWRootUrl">
+            <summary>
+            This property will allow you to set a custom directory for wwwroot, if this is left null it will use the assembly's name
+            </summary>
+        </member>
+        <member name="P:SPTarkov.Server.Web.IModBlazorMetadata.HomePage">
+            <summary>
+                Allows setting a home page url that shows up in the SIC mod links section
+             <br/><br/>
+            Example: /my-mod
+            </summary>
+        </member>
+        <member name="P:SPTarkov.Server.Web.IModBlazorMetadata.HomePageDescription">
+            <summary>
+                Sets the card description on the SPT landing page
+            </summary>
+        </member>
+        <member name="T:SPTarkov.Server.Web.Models.Auth.SignInAttempt">
+            <param name="User">The signed in user, null when the sign-in was refused</param>
+            <param name="Wait">How long to wait before the next try, zero when the password was checked</param>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Models.Auth.SignInAttempt.#ctor(System.Security.Claims.ClaimsPrincipal,System.TimeSpan)">
+            <param name="User">The signed in user, null when the sign-in was refused</param>
+            <param name="Wait">How long to wait before the next try, zero when the password was checked</param>
+        </member>
+        <member name="P:SPTarkov.Server.Web.Models.Auth.SignInAttempt.User">
+            <summary>The signed in user, null when the sign-in was refused</summary>
+        </member>
+        <member name="P:SPTarkov.Server.Web.Models.Auth.SignInAttempt.Wait">
+            <summary>How long to wait before the next try, zero when the password was checked</summary>
+        </member>
+        <member name="P:SPTarkov.Server.Web.Models.Configs.ConfigEditorConfigRegistration.UsePresets">
+            <summary>
+                Save changes made in the editor to a config preset instead of the config file.
+                This has no effect on configs that are a list.
+            </summary>
+        </member>
+        <member name="P:SPTarkov.Server.Web.Models.Configs.ConfigEditorConfigSummary.SupportsPresets">
+            <summary>
+                True for server configs and for mod configs that turned presets on
+            </summary>
+        </member>
+        <member name="T:SPTarkov.Server.Web.Models.Configs.ConfigPresetEditView">
+            <summary>
+                One config with and without a preset
+            </summary>
+            <param name="BaseJson">The config with every other active preset applied</param>
+            <param name="PreviewJson">The base with this preset applied</param>
+            <param name="Patch">Keys the preset sets in this config, empty when it does not change the config</param>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Models.Configs.ConfigPresetEditView.#ctor(System.String,System.String,System.Text.Json.Nodes.JsonObject)">
+            <summary>
+                One config with and without a preset
+            </summary>
+            <param name="BaseJson">The config with every other active preset applied</param>
+            <param name="PreviewJson">The base with this preset applied</param>
+            <param name="Patch">Keys the preset sets in this config, empty when it does not change the config</param>
+        </member>
+        <member name="P:SPTarkov.Server.Web.Models.Configs.ConfigPresetEditView.BaseJson">
+            <summary>The config with every other active preset applied</summary>
+        </member>
+        <member name="P:SPTarkov.Server.Web.Models.Configs.ConfigPresetEditView.PreviewJson">
+            <summary>The base with this preset applied</summary>
+        </member>
+        <member name="P:SPTarkov.Server.Web.Models.Configs.ConfigPresetEditView.Patch">
+            <summary>Keys the preset sets in this config, empty when it does not change the config</summary>
+        </member>
+        <member name="T:SPTarkov.Server.Web.Models.Configs.ConfigPresetEntry">
+            <summary>
+                One changed key, either in a preset or pending in the editor
+            </summary>
+            <param name="ConfigId">Config the key belongs to</param>
+            <param name="Path">Key path segments</param>
+            <param name="Value">New value, null when the key is removed</param>
+            <param name="PreviousValue">Value being replaced, the SPT default for preset entries. Null when the key did not exist</param>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Models.Configs.ConfigPresetEntry.#ctor(System.String,System.Collections.Generic.IReadOnlyList{System.String},System.Text.Json.Nodes.JsonNode,System.Text.Json.Nodes.JsonNode)">
+            <summary>
+                One changed key, either in a preset or pending in the editor
+            </summary>
+            <param name="ConfigId">Config the key belongs to</param>
+            <param name="Path">Key path segments</param>
+            <param name="Value">New value, null when the key is removed</param>
+            <param name="PreviousValue">Value being replaced, the SPT default for preset entries. Null when the key did not exist</param>
+        </member>
+        <member name="P:SPTarkov.Server.Web.Models.Configs.ConfigPresetEntry.ConfigId">
+            <summary>Config the key belongs to</summary>
+        </member>
+        <member name="P:SPTarkov.Server.Web.Models.Configs.ConfigPresetEntry.Path">
+            <summary>Key path segments</summary>
+        </member>
+        <member name="P:SPTarkov.Server.Web.Models.Configs.ConfigPresetEntry.Value">
+            <summary>New value, null when the key is removed</summary>
+        </member>
+        <member name="P:SPTarkov.Server.Web.Models.Configs.ConfigPresetEntry.PreviousValue">
+            <summary>Value being replaced, the SPT default for preset entries. Null when the key did not exist</summary>
+        </member>
+        <member name="P:SPTarkov.Server.Web.Models.Database.DatabaseDetailSection.IsList">
+            <summary>
+                Show one value per line, for values that read as sentences
+            </summary>
+        </member>
+        <member name="P:SPTarkov.Server.Web.Models.Database.DatabaseLink.Href">
+            <summary>
+                Deep link to the record in the database browser, relative to the app base
+            </summary>
+        </member>
+        <member name="T:SPTarkov.Server.Web.Models.Database.DatabaseRelation">
+            <summary>
+                Record that refers to the one being viewed, such as a quest that asks for an item
+            </summary>
+            <param name="Group">Heading the record is listed under</param>
+            <param name="Link">Link to the record</param>
+            <param name="Detail">Short note about the reference, such as a count</param>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Models.Database.DatabaseRelation.#ctor(System.String,SPTarkov.Server.Web.Models.Database.DatabaseLink,System.String)">
+            <summary>
+                Record that refers to the one being viewed, such as a quest that asks for an item
+            </summary>
+            <param name="Group">Heading the record is listed under</param>
+            <param name="Link">Link to the record</param>
+            <param name="Detail">Short note about the reference, such as a count</param>
+        </member>
+        <member name="P:SPTarkov.Server.Web.Models.Database.DatabaseRelation.Group">
+            <summary>Heading the record is listed under</summary>
+        </member>
+        <member name="P:SPTarkov.Server.Web.Models.Database.DatabaseRelation.Link">
+            <summary>Link to the record</summary>
+        </member>
+        <member name="P:SPTarkov.Server.Web.Models.Database.DatabaseRelation.Detail">
+            <summary>Short note about the reference, such as a count</summary>
+        </member>
+        <member name="P:SPTarkov.Server.Web.Models.Database.DatabaseRow.ImageUrl">
+            <summary>
+                Server relative image path, such as a quest icon or trader avatar
+            </summary>
+        </member>
+        <member name="P:SPTarkov.Server.Web.Models.Database.DatabaseRow.Assort">
+            <summary>
+                The trader's assort, built the first time it is browsed
+            </summary>
+        </member>
+        <member name="T:SPTarkov.Server.Web.Models.Database.DatabaseRowProperties">
+            <summary>
+                Raw JSON and flattened properties of a row, built when the row is opened
+            </summary>
+            <param name="buildJson">Creates the JSON</param>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Models.Database.DatabaseRowProperties.#ctor(System.Func{System.String})">
+            <summary>
+                Raw JSON and flattened properties of a row, built when the row is opened
+            </summary>
+            <param name="buildJson">Creates the JSON</param>
+        </member>
+        <member name="P:SPTarkov.Server.Web.Models.Database.DatabaseTableColumn.IsNumber">
+            <summary>
+                Right aligns the column, for counts and prices
+            </summary>
+        </member>
+        <member name="T:SPTarkov.Server.Web.Models.Profiles.GiveItemOption">
+            <summary>
+                Item that can be sent to a player
+            </summary>
+            <param name="Tpl">Template id</param>
+            <param name="Name">Locale name</param>
+            <param name="ShortName">Locale short name</param>
+            <param name="Category">Handbook category name</param>
+            <param name="StackMaxSize">Largest stack the game allows</param>
+            <param name="IsPreset">True for weapons and armor, which are sent assembled</param>
+            <param name="RootCategoryId">Top level handbook category, such as Medication or Weapons</param>
+            <param name="Width">Inventory width in cells</param>
+            <param name="Height">Inventory height in cells</param>
+            <param name="Price">Handbook price in roubles for one item, zero when the handbook has none</param>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Models.Profiles.GiveItemOption.#ctor(System.String,System.String,System.String,System.String,System.Int32,System.Boolean,System.String,System.Int32,System.Int32,System.Double)">
+            <summary>
+                Item that can be sent to a player
+            </summary>
+            <param name="Tpl">Template id</param>
+            <param name="Name">Locale name</param>
+            <param name="ShortName">Locale short name</param>
+            <param name="Category">Handbook category name</param>
+            <param name="StackMaxSize">Largest stack the game allows</param>
+            <param name="IsPreset">True for weapons and armor, which are sent assembled</param>
+            <param name="RootCategoryId">Top level handbook category, such as Medication or Weapons</param>
+            <param name="Width">Inventory width in cells</param>
+            <param name="Height">Inventory height in cells</param>
+            <param name="Price">Handbook price in roubles for one item, zero when the handbook has none</param>
+        </member>
+        <member name="P:SPTarkov.Server.Web.Models.Profiles.GiveItemOption.Tpl">
+            <summary>Template id</summary>
+        </member>
+        <member name="P:SPTarkov.Server.Web.Models.Profiles.GiveItemOption.Name">
+            <summary>Locale name</summary>
+        </member>
+        <member name="P:SPTarkov.Server.Web.Models.Profiles.GiveItemOption.ShortName">
+            <summary>Locale short name</summary>
+        </member>
+        <member name="P:SPTarkov.Server.Web.Models.Profiles.GiveItemOption.Category">
+            <summary>Handbook category name</summary>
+        </member>
+        <member name="P:SPTarkov.Server.Web.Models.Profiles.GiveItemOption.StackMaxSize">
+            <summary>Largest stack the game allows</summary>
+        </member>
+        <member name="P:SPTarkov.Server.Web.Models.Profiles.GiveItemOption.IsPreset">
+            <summary>True for weapons and armor, which are sent assembled</summary>
+        </member>
+        <member name="P:SPTarkov.Server.Web.Models.Profiles.GiveItemOption.RootCategoryId">
+            <summary>Top level handbook category, such as Medication or Weapons</summary>
+        </member>
+        <member name="P:SPTarkov.Server.Web.Models.Profiles.GiveItemOption.Width">
+            <summary>Inventory width in cells</summary>
+        </member>
+        <member name="P:SPTarkov.Server.Web.Models.Profiles.GiveItemOption.Height">
+            <summary>Inventory height in cells</summary>
+        </member>
+        <member name="P:SPTarkov.Server.Web.Models.Profiles.GiveItemOption.Price">
+            <summary>Handbook price in roubles for one item, zero when the handbook has none</summary>
+        </member>
+        <member name="T:SPTarkov.Server.Web.Models.Profiles.ProfileEditMessage">
+            <summary>
+                Validation error or note from a profile edit
+            </summary>
+            <param name="Key">Web locale key of the text</param>
+            <param name="Args">Values to format into the text</param>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Models.Profiles.ProfileEditMessage.#ctor(System.String,System.Object[])">
+            <summary>
+                Validation error or note from a profile edit
+            </summary>
+            <param name="Key">Web locale key of the text</param>
+            <param name="Args">Values to format into the text</param>
+        </member>
+        <member name="P:SPTarkov.Server.Web.Models.Profiles.ProfileEditMessage.Key">
+            <summary>Web locale key of the text</summary>
+        </member>
+        <member name="P:SPTarkov.Server.Web.Models.Profiles.ProfileEditMessage.Args">
+            <summary>Values to format into the text</summary>
+        </member>
+        <member name="P:SPTarkov.Server.Web.Models.Profiles.ProfileEditModel.SendQuestRewards">
+            <summary>
+                Complete quests the way the game does, with the reward mail, unlocks and failed follow ups
+            </summary>
+        </member>
+        <member name="P:SPTarkov.Server.Web.Models.Profiles.ProfileQuestEditModel.InProfile">
+            <summary>
+                False for quests the profile has never seen, which are listed as locked
+            </summary>
+        </member>
+        <member name="P:SPTarkov.Server.Web.Models.Profiles.ProfileQuestEditModel.Removed">
+            <summary>
+                Remove the quest from the profile on save
+            </summary>
+        </member>
+        <member name="P:SPTarkov.Server.Web.Models.Profiles.ProfileQuestEditModel.Progress">
+            <summary>
+                Counter value per objective condition id
+            </summary>
+        </member>
+        <member name="P:SPTarkov.Server.Web.Models.Profiles.ProfileQuestEditModel.Done">
+            <summary>
+                Objective condition ids the profile marks complete
+            </summary>
+        </member>
+        <member name="P:SPTarkov.Server.Web.Models.Profiles.ProfileTraderEditModel.Avatar">
+            <summary>
+                Server relative avatar image path, empty when the trader has none
+            </summary>
+        </member>
+        <member name="T:SPTarkov.Server.Web.Models.Profiles.StoryRoute">
+            <summary>
+                One way to play a chapter from start to finish
+            </summary>
+            <param name="Id">Id of the route</param>
+            <param name="ChapterId">Chapter it plays</param>
+            <param name="LabelKey">Text key of the choice, null when the chapter has only one route</param>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Models.Profiles.StoryRoute.#ctor(System.String,SPTarkov.Server.Core.Models.Common.MongoId,System.String)">
+            <summary>
+                One way to play a chapter from start to finish
+            </summary>
+            <param name="Id">Id of the route</param>
+            <param name="ChapterId">Chapter it plays</param>
+            <param name="LabelKey">Text key of the choice, null when the chapter has only one route</param>
+        </member>
+        <member name="P:SPTarkov.Server.Web.Models.Profiles.StoryRoute.Id">
+            <summary>Id of the route</summary>
+        </member>
+        <member name="P:SPTarkov.Server.Web.Models.Profiles.StoryRoute.ChapterId">
+            <summary>Chapter it plays</summary>
+        </member>
+        <member name="P:SPTarkov.Server.Web.Models.Profiles.StoryRoute.LabelKey">
+            <summary>Text key of the choice, null when the chapter has only one route</summary>
+        </member>
+        <member name="P:SPTarkov.Server.Web.Models.Profiles.StoryRoute.Taken">
+            <summary>
+                Tasks the choice needs finished
+            </summary>
+        </member>
+        <member name="P:SPTarkov.Server.Web.Models.Profiles.StoryRoute.NotTaken">
+            <summary>
+                Tasks the choice never finishes
+            </summary>
+        </member>
+        <member name="P:SPTarkov.Server.Web.Models.Profiles.StoryRoute.Fails">
+            <summary>
+                Tasks the player fails on the way, such as by turning down an offer
+            </summary>
+        </member>
+        <member name="P:SPTarkov.Server.Web.Models.Profiles.StoryRoute.Finisher">
+            <summary>
+                Last mission of an ending, which is left for the player. Null when the route finishes its chapter
+            </summary>
+        </member>
+        <member name="P:SPTarkov.Server.Web.Models.Profiles.StoryRoute.MailedItem">
+            <summary>
+                Item the last mission needs that only skipped tasks would have led to
+            </summary>
+        </member>
+        <member name="P:SPTarkov.Server.Web.Models.Profiles.StoryRoute.Helpers">
+            <summary>
+                Hidden quests a player finishes in a raid or a dialogue
+            </summary>
+        </member>
+        <member name="P:SPTarkov.Server.Web.Models.Profiles.StoryRoute.Notes">
+            <summary>
+                Tasks that start when the player reads a note in a raid
+            </summary>
+        </member>
+        <member name="T:SPTarkov.Server.Web.Models.Profiles.StoryTalk">
+            <summary>
+                A variable the player sets in a dialogue once a quest has a status
+            </summary>
+            <param name="QuestId">Quest the dialogue belongs to</param>
+            <param name="Status">Status that opens the dialogue line</param>
+            <param name="VariableId">Variable the line sets</param>
+            <param name="Value">Value it is set to</param>
+            <param name="IsChoice">Whether another value leads to another route</param>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Models.Profiles.StoryTalk.#ctor(SPTarkov.Server.Core.Models.Common.MongoId,SPTarkov.Server.Core.Models.Enums.QuestStatusEnum,SPTarkov.Server.Core.Models.Common.MongoId,System.Int32,System.Boolean)">
+            <summary>
+                A variable the player sets in a dialogue once a quest has a status
+            </summary>
+            <param name="QuestId">Quest the dialogue belongs to</param>
+            <param name="Status">Status that opens the dialogue line</param>
+            <param name="VariableId">Variable the line sets</param>
+            <param name="Value">Value it is set to</param>
+            <param name="IsChoice">Whether another value leads to another route</param>
+        </member>
+        <member name="P:SPTarkov.Server.Web.Models.Profiles.StoryTalk.QuestId">
+            <summary>Quest the dialogue belongs to</summary>
+        </member>
+        <member name="P:SPTarkov.Server.Web.Models.Profiles.StoryTalk.Status">
+            <summary>Status that opens the dialogue line</summary>
+        </member>
+        <member name="P:SPTarkov.Server.Web.Models.Profiles.StoryTalk.VariableId">
+            <summary>Variable the line sets</summary>
+        </member>
+        <member name="P:SPTarkov.Server.Web.Models.Profiles.StoryTalk.Value">
+            <summary>Value it is set to</summary>
+        </member>
+        <member name="P:SPTarkov.Server.Web.Models.Profiles.StoryTalk.IsChoice">
+            <summary>Whether another value leads to another route</summary>
+        </member>
+        <member name="T:SPTarkov.Server.Web.Models.Profiles.StoryUndoEntry">
+            <summary>
+                What one change to the story replaced, so it can be put back
+            </summary>
+        </member>
+        <member name="P:SPTarkov.Server.Web.Models.Profiles.StoryUndoEntry.Variables">
+            <summary>
+                Old values, null for a variable the profile did not have
+            </summary>
+        </member>
+        <member name="P:SPTarkov.Server.Web.Models.Profiles.StoryUndoEntry.CompletableItems">
+            <summary>
+                Old values, null for an item the profile did not have
+            </summary>
+        </member>
+        <member name="P:SPTarkov.Server.Web.Models.Profiles.StoryUndoEntry.QuestNotes">
+            <summary>
+                Old read states, null for a note the profile did not have. Changes saved by older versions have none
+            </summary>
+        </member>
+        <member name="T:SPTarkov.Server.Web.Models.Profiles.StoryUndoQuest">
+            <summary>
+                A quest record a change replaced
+            </summary>
+            <param name="Id">Quest</param>
+            <param name="Before">Record before the change, null when there was none</param>
+            <param name="After">Status after the change, null when the record was removed</param>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Models.Profiles.StoryUndoQuest.#ctor(SPTarkov.Server.Core.Models.Common.MongoId,SPTarkov.Server.Core.Models.Eft.Common.Tables.QuestStatus,System.Nullable{SPTarkov.Server.Core.Models.Enums.QuestStatusEnum})">
+            <summary>
+                A quest record a change replaced
+            </summary>
+            <param name="Id">Quest</param>
+            <param name="Before">Record before the change, null when there was none</param>
+            <param name="After">Status after the change, null when the record was removed</param>
+        </member>
+        <member name="P:SPTarkov.Server.Web.Models.Profiles.StoryUndoQuest.Id">
+            <summary>Quest</summary>
+        </member>
+        <member name="P:SPTarkov.Server.Web.Models.Profiles.StoryUndoQuest.Before">
+            <summary>Record before the change, null when there was none</summary>
+        </member>
+        <member name="P:SPTarkov.Server.Web.Models.Profiles.StoryUndoQuest.After">
+            <summary>Status after the change, null when the record was removed</summary>
+        </member>
+        <member name="T:SPTarkov.Server.Web.PageAccess">
+            <summary>
+                Sign-in rules of SIC and mod pages. A page without a rule needs a signed in user, and
+                <see cref="T:Microsoft.AspNetCore.Authorization.AllowAnonymousAttribute"/> keeps it public.
+            </summary>
+        </member>
+        <member name="M:SPTarkov.Server.Web.PageAccess.GetRules(System.Type)">
+            <summary>
+                Get the sign-in rules of a page
+            </summary>
+            <param name="pageType">Page component</param>
+            <returns>Rules to check, null when anyone may open the page</returns>
+        </member>
+        <member name="M:SPTarkov.Server.Web.PageAccess.RequireSignIn(Microsoft.AspNetCore.Builder.EndpointBuilder)">
+            <summary>
+                Give a page endpoint the sign-in rule when it has none
+            </summary>
+            <param name="endpoint">Endpoint to change</param>
+        </member>
+        <member name="M:SPTarkov.Server.Web.PageAccess.IsOpenTo(System.Security.Claims.ClaimsPrincipal,System.Type)">
+            <summary>
+                Check whether a starting password keeps the user out of a page
+            </summary>
+            <param name="user">User opening the page</param>
+            <param name="pageType">Page component</param>
+            <returns>False while the user has to change their password first</returns>
+        </member>
+        <member name="M:SPTarkov.Server.Web.PageAccess.NeedsChangedPassword(Microsoft.AspNetCore.Http.Endpoint)">
+            <summary>
+                Check whether an endpoint stays closed until the starting password is changed
+            </summary>
+            <param name="endpoint">Endpoint of the request</param>
+            <returns>True for pages and protected endpoints</returns>
+        </member>
+        <member name="T:SPTarkov.Server.Web.Pages.Shop.Components.PurchasePhase">
+            <summary>
+                Steps of the purchase dialog, in order
+            </summary>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Pages.Shop.Components.ShopFormat.Price(System.Int32)">
+            <summary>
+                Format a price grouped with a non breaking space, as "4 500". The separator is forced because a
+                server running under a European culture would render "4.500"
+            </summary>
+            <param name="amount">Price in TarCoins</param>
+            <returns>Formatted price</returns>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Pages.Shop.Components.ShopFormat.IsTarcoinPriced(SPTarkov.Server.Core.Models.Eft.Game.ShopBlock)">
+            <summary>
+                Check whether a tile is priced in TarCoins. A WIDGET offer goes through Xsolla for real money and cannot be bought here
+            </summary>
+            <param name="block">Tile to check</param>
+            <returns>True for a TarCoin offer</returns>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Pages.Shop.Components.ShopFormat.TagTexture(System.String)">
+            <summary>
+                Get the texture for a tile tag
+            </summary>
+            <param name="tag">Tag such as HOT or NEW</param>
+            <returns>Texture url, or null for a tag that is not drawn</returns>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Pages.Shop.Components.ShopFormat.MarkerTexture(System.String)">
+            <summary>
+                Get the marker texture a menu label draws beside its tab
+            </summary>
+            <param name="label">Label such as NEW or SALE</param>
+            <returns>Texture url, or null for a label that is not drawn</returns>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Pages.Shop.Components.ShopFormat.IsFree(System.Collections.Generic.IEnumerable{System.String})">
+            <summary>
+                Check whether a tile is tagged as free
+            </summary>
+            <param name="tags">Tile tags</param>
+            <returns>True when tagged FREE</returns>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Pages.Shop.Components.ShopFormat.DiscountPercent(SPTarkov.Server.Core.Models.Eft.Game.ShopPrice)">
+            <summary>
+                Get the discount percentage from the two amounts, rounding half away from zero
+            </summary>
+            <param name="price">Offer price</param>
+            <returns>Percentage off, or null when the offer is not discounted</returns>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Pages.Shop.Components.ShopFormat.Quantity(System.Int32)">
+            <summary>
+                Pad a tile's item count to two digits, so a four item bundle reads "04"
+            </summary>
+            <param name="count">Items in the offer</param>
+            <returns>Padded count</returns>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Pages.Shop.Components.CatalogItemPurchasePanel.OnAfterRenderAsync(System.Boolean)">
+            <summary>
+                Enable the carousel arrows, which depend on the rendered widths
+            </summary>
+            <param name="firstRender">Whether this is the first render</param>
+        </member>
+        <member name="P:SPTarkov.Server.Web.Pages.Shop.Components.CatalogItemPurchasePanel.Count">
+            <summary>
+                Counter's quantity, kept while the item stays open and reset to one for the next
+            </summary>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Pages.Shop.Components.CatalogItemPurchasePanel.GalleryImages">
+            <summary>
+                Get the offer's demonstration items, or the tile banner when the offer has no catalog entry
+            </summary>
+            <returns>Entries for the gallery</returns>
+        </member>
+        <member name="P:SPTarkov.Server.Web.Pages.Shop.Components.CatalogItemPurchasePanel.OnBuy">
+            <summary>
+                Buy the offer, passing the counter's quantity
+            </summary>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Pages.Shop.Components.ProductGallery.OnThumbClick(System.Int32)">
+            <summary>
+                Handle a thumbnail click. A sound entry has the game play its voice line and stays lit for two
+                seconds as live does, and an image entry is switched to
+            </summary>
+            <param name="index">Thumbnail clicked</param>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Pages.Shop.Components.ProductGallery.OnImageSettled">
+            <summary>
+                Handle the main image loading or failing. The first image fades in once loaded, and during a switch the load is awaited instead
+            </summary>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Pages.Shop.Components.ProductGallery.SwitchTo(System.Int32)">
+            <summary>
+                Switch to another image. The image hides under the noise video, swaps after 300ms once the new one
+                loads, then fades in, and clicks are taken again 300ms later
+            </summary>
+            <param name="index">Image to show</param>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Pages.Shop.Components.PurchaseConfirmation.OnAfterRenderAsync(System.Boolean)">
+            <summary>
+                Register the dialog with the page script, which reports the countdown reaching zero and the reveal
+                wipe ending without waiting on a round trip
+            </summary>
+            <param name="firstRender">Whether this is the dialog's first render</param>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Pages.Shop.Components.PurchaseConfirmation.Title">
+            <summary>
+                Get the banner title. A countable offer carries its quantity, as "Name" × 3
+            </summary>
+            <returns>Title to show</returns>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Pages.Shop.Components.PurchaseConfirmation.Dismiss">
+            <summary>
+                Close the dialog from its mask, only before Buy is pressed
+            </summary>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Pages.Shop.Components.SCounter.Wheel(Microsoft.AspNetCore.Components.Web.WheelEventArgs)">
+            <summary>
+                Step the counter with the mouse wheel. The buttons carry their sound through the page script, the wheel has no element to hang it on
+            </summary>
+            <param name="args">Wheel movement</param>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Pages.Shop.Components.ShopMosaic.OnAfterRenderAsync(System.Boolean)">
+            <summary>
+                Retake the grid cell height, which comes from the rendered width. Blazor replaces the
+                prerendered grid with its own node
+            </summary>
+            <param name="firstRender">Whether this is the first render</param>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Pages.Shop.Components.ShopMosaic.ContentClass(SPTarkov.Server.Core.Models.Eft.Game.ShopBlock)">
+            <summary>
+                Get the content class that picks the hover underline colour. Free offers use the free tag colour
+            </summary>
+            <param name="block">Tile to style</param>
+            <returns>Content modifier class</returns>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Pages.Shop.Components.ShopMosaic.Size(SPTarkov.Server.Core.Models.Eft.Game.ShopBlock)">
+            <summary>
+                Get a tile's size in grid cells. The ratio is rows first, so "1:2" is one row two columns wide.
+                Read the other way round the pages do not tile
+            </summary>
+            <param name="block">Tile to measure</param>
+            <returns>Width and height in cells</returns>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Pages.Shop.ExpansionsPage.BuyAsync(System.String)">
+            <summary>
+                Buy the offer in the dialog. The two second countdown and the purchase start together, and a refusal
+                returns to the confirm step at once. Otherwise the game is asked to sign the transaction two seconds
+                after the reply, and the countdown reaching zero starts the reveal
+            </summary>
+            <param name="offerId">Offer being bought</param>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Pages.Shop.ExpansionsPage.StartReveal">
+            <summary>
+                Start the reveal. The wipe and scanline run for a second, then the accepted video plays. The dialog
+                closes when the video ends, or five seconds after the reveal began
+            </summary>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Pages.Shop.ExpansionsPage.CompletePurchaseFlow">
+            <summary>
+                Close the dialog. Only now does the page show the offer as received
+            </summary>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Services.AuthService.CreateAutomaticPrincipal">
+            <summary>
+                Create the user for visitors who are let in without a password
+            </summary>
+            <returns>The default user, marked as signed in automatically</returns>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Services.AuthService.IsAutomatic(System.Security.Claims.ClaimsPrincipal)">
+            <summary>
+                Check whether a visitor was let in without a password
+            </summary>
+            <param name="user">User of the request</param>
+            <returns>True when no password was asked</returns>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Services.AuthService.MustChangePassword(System.Security.Claims.ClaimsPrincipal)">
+            <summary>
+                Check whether a user signed in with a starting password
+            </summary>
+            <param name="user">User of the request</param>
+            <returns>True until the password is changed</returns>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Services.AuthService.RefreshPrincipal(System.Security.Claims.ClaimsPrincipal)">
+            <summary>
+                Rebuild a signed in user from the stored credentials
+            </summary>
+            <param name="user">User from the sign-in cookie</param>
+            <returns>User with its current rights, null when the user was deleted, disabled or got a new password since signing in</returns>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Services.AuthService.IsSessionCurrent(System.Security.Claims.ClaimsPrincipal)">
+            <summary>
+                Check whether the user of an open tab still matches the stored credentials
+            </summary>
+            <param name="user">User the tab was opened with</param>
+            <returns>False when the tab has to reload</returns>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Services.AuthService.IsStartingPassword(System.String,System.String)">
+            <summary>
+                Check whether a password is the one in http.json that the default user starts with
+            </summary>
+            <param name="username">User the password is for</param>
+            <param name="password">Password in plain text</param>
+            <returns>True for the default user's starting password</returns>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Services.AuthService.NeedsCurrentPassword(System.Security.Claims.ClaimsPrincipal)">
+            <summary>
+                Check whether a user has to give their current password to change it
+            </summary>
+            <param name="user">User of the request</param>
+            <returns>False for visitors let in without a password and for those still on a starting password</returns>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Services.AuthService.ChangePasswordAsync(System.Security.Claims.ClaimsPrincipal,System.String,System.String,System.String)">
+            <summary>
+                Change the password of the signed in user
+            </summary>
+            <param name="user">User of the request</param>
+            <param name="currentPassword">Current password, ignored when <see cref="M:SPTarkov.Server.Web.Services.AuthService.NeedsCurrentPassword(System.Security.Claims.ClaimsPrincipal)"/> is false</param>
+            <param name="newPassword">Password to set</param>
+            <param name="address">Address the request came from</param>
+            <returns>Whether the password was changed, or why not</returns>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Services.AuthService.TryUpdateUserPassword(System.String,System.String)">
+            <summary>
+                Set the password of any user without asking for the current one
+            </summary>
+            <param name="username">User to change</param>
+            <param name="password">Password to set</param>
+            <returns>False when the user does not exist or the password is the starting one</returns>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Services.AuthService.SignInAsync(System.String,System.String,Microsoft.AspNetCore.Http.HttpContext)">
+            <summary>
+                Check a sign-in. Addresses with too many wrong passwords are refused before the password is looked at
+            </summary>
+            <param name="username">Name of the user</param>
+            <param name="password">Password in plain text</param>
+            <param name="httpContext">Request the sign-in came with</param>
+            <returns>The signed in user, or how long to wait</returns>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Services.AuthService.GetSafeReturnUrl(System.String)">
+            <summary>
+                Keep addresses on this server and replace everything else with the home page
+            </summary>
+            <param name="returnUrl">Address from the request</param>
+            <returns>Address that is safe to redirect to</returns>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Services.AuthService.DefaultUserRequiresPasswordChange">
+            <summary>
+                Check whether the default user still has the password from http.json
+            </summary>
+            <returns>True until that password is changed</returns>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Services.ConfigEditorService.EnsurePresetsLoadedAsync">
+            <summary>
+                Load presets from disk once, migrating presets saved as full config snapshots
+            </summary>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Services.ConfigEditorService.ApplyPresetsBeforeModsLoad">
+            <summary>
+                Set active preset values in the mod configs that use presets and already exist. Mods that create theirs later
+                get them from <see cref="M:SPTarkov.Server.Web.Services.ConfigEditorService.ApplyPresetsAfterModsLoadAsync" />
+            </summary>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Services.ConfigEditorService.ApplyPresetsAfterModsLoadAsync">
+            <summary>
+                Set active preset values again in the mod configs that use presets, for mods that load their config late.
+                A config that fails is logged and keeps the mod's values
+            </summary>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Services.ConfigEditorService.GetPresetDrift(System.String,System.String)">
+            <summary>
+                Find the keys a preset overrides whose SPT default changed since it was saved
+            </summary>
+            <param name="presetId">Preset to check</param>
+            <param name="configId">Config to check, null for all of them</param>
+            <returns>Changed defaults, empty when the preset is unknown</returns>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Services.ConfigEditorService.GetPresetEditViewAsync(System.String,System.String)">
+            <summary>
+                Get a config with and without a preset. This also works for configs the preset does not change yet
+            </summary>
+            <param name="presetId">Preset to edit</param>
+            <param name="configId">Config to show</param>
+            <returns>The config JSON on both sides and the preset's changes</returns>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Services.ConfigEditorService.CreatePresetAsync(System.String)">
+            <summary>
+                Create an inactive preset with no changes
+            </summary>
+            <param name="name">Name no other preset has</param>
+            <returns>The stored preset</returns>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Services.ConfigEditorService.SavePresetAsync(System.String,System.String,System.String,System.String)">
+            <summary>
+                Store the keys edited since the editor was loaded in the named preset, creating it when no preset has that name.
+                Runtime only values such as mod changes stay out because they are in both the origin and the edited JSON
+            </summary>
+            <param name="configId">Config being edited</param>
+            <param name="name">Preset name</param>
+            <param name="originJson">Editor JSON as it was loaded</param>
+            <param name="editedJson">Editor JSON now</param>
+            <returns>The stored preset</returns>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Services.ConfigEditorService.SetPresetActiveAsync(System.String,System.Boolean)">
+            <summary>
+                Turn a preset on or off for the running server and every later start
+            </summary>
+            <param name="presetId">Preset to change</param>
+            <param name="active">True to turn it on with the highest priority</param>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Services.ConfigEditorService.DeletePresetAsync(System.String)">
+            <summary>
+                Delete a preset, restoring the runtime values it changed when it was active
+            </summary>
+            <param name="presetId">Preset to delete</param>
+            <returns>False when the preset does not exist</returns>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Services.ConfigEditorService.GetActivePresetIds">
+            <summary>
+                Get the presets that are turned on
+            </summary>
+            <returns>Preset ids, lowest priority first</returns>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Services.ConfigEditorService.MoveActivePresetAsync(System.String,System.Int32)">
+            <summary>
+                Swap an active preset with its neighbour in the priority order. Later presets win where two set the same key
+            </summary>
+            <param name="presetId">Active preset to move</param>
+            <param name="offset">1 raises the priority, -1 lowers it</param>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Services.ConfigEditorService.DuplicatePresetAsync(System.String)">
+            <summary>
+                Copy a preset under a new name. The copy starts inactive
+            </summary>
+            <param name="presetId">Preset to copy</param>
+            <returns>The stored copy</returns>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Services.ConfigEditorService.RemovePresetKeyAsync(System.String,System.String,System.Collections.Generic.IReadOnlyList{System.String})">
+            <summary>
+                Remove one key from a preset, restoring its runtime value when the preset is active
+            </summary>
+            <param name="presetId">Preset to change</param>
+            <param name="configId">Config the key belongs to</param>
+            <param name="path">Key path segments</param>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Services.ConfigEditorService.ExportPreset(System.String)">
+            <summary>
+                Get a preset's JSON for sharing
+            </summary>
+            <param name="presetId">Preset to export</param>
+            <returns>JSON in the format of the preset files</returns>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Services.ConfigEditorService.ImportPresetAsync(System.String)">
+            <summary>
+                Import a shared preset under a new id. The import starts inactive
+            </summary>
+            <param name="json">Preset file contents, either patches or full config snapshots</param>
+            <returns>The stored preset</returns>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Services.ConfigEditorService.GetPresetEntriesAsync(System.String)">
+            <summary>
+                Get every key a preset sets, with the disk value it replaces
+            </summary>
+            <param name="presetId">Preset to read</param>
+            <returns>One entry per key, empty when the preset is unknown</returns>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Services.ConfigEditorService.GetPendingChanges(System.String,System.String,System.String)">
+            <summary>
+                Get the keys edited since the editor was loaded
+            </summary>
+            <param name="configId">Config being edited</param>
+            <param name="originJson">Editor JSON as it was loaded</param>
+            <param name="editedJson">Editor JSON now</param>
+            <returns>One entry per changed key</returns>
+        </member>
+        <member name="T:SPTarkov.Server.Web.Services.ConfigPresetAfterModsLoad">
+            <summary>
+                Sets preset values again once mods have loaded, for mods that create or reload their config while loading
+            </summary>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Services.ConfigPresetAfterModsLoad.#ctor(System.IServiceProvider,Microsoft.Extensions.Logging.ILogger{SPTarkov.Server.Web.Services.ConfigPresetAfterModsLoad})">
+            <summary>
+                Sets preset values again once mods have loaded, for mods that create or reload their config while loading
+            </summary>
+        </member>
+        <member name="T:SPTarkov.Server.Web.Services.DatabaseBrowser.DatabaseBrowserService">
+            <summary>
+                Builds the SIC database browser tables on first use and shares them between every open browser until refreshed
+            </summary>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Services.DatabaseBrowser.DatabaseBrowserService.#ctor(SPTarkov.Server.Core.Models.Spt.Tables.TemplateTable,SPTarkov.Server.Core.Models.Spt.Tables.BotTable,SPTarkov.Server.Core.Models.Spt.Tables.GlobalTable,SPTarkov.Server.Core.Models.Spt.Tables.TradersTable,SPTarkov.Server.Core.Models.Spt.Tables.HideoutTable,SPTarkov.Server.Core.Models.Spt.Tables.LocationTable,SPTarkov.Server.Core.Models.Spt.Tables.LocaleTable,SPTarkov.Server.Core.Services.Locales.LocaleService,SPTarkov.Server.Core.Services.Locales.ServerLocalisationService,SPTarkov.Server.Core.Utils.JsonUtil)">
+            <summary>
+                Builds the SIC database browser tables on first use and shares them between every open browser until refreshed
+            </summary>
+        </member>
+        <member name="P:SPTarkov.Server.Web.Services.DatabaseBrowser.DatabaseBrowserService.LocaleName">
+            <summary>
+                Locale the tables are built in, which is English when the configured one is missing
+            </summary>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Services.DatabaseBrowser.DatabaseBrowserService.Refresh">
+            <summary>
+                Drop every cached table, link and relation so the next request rebuilds them
+            </summary>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Services.DatabaseBrowser.DatabaseBrowserService.Resolve(System.String)">
+            <summary>
+                Find the record an id belongs to
+            </summary>
+            <param name="id">Id of any record in the database</param>
+            <returns>Link to the record, null when the id is unknown</returns>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Services.DatabaseBrowser.DatabaseBrowserService.Search(System.String,System.String,System.Int32)">
+            <summary>
+                Find records whose name contains the text or whose id starts with it
+            </summary>
+            <param name="text">Text to look for</param>
+            <param name="tableId">Table to search, null for all of them</param>
+            <param name="limit">Most results to return</param>
+            <returns>Links, with names that start with the text first</returns>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Services.DatabaseBrowser.DatabaseBrowserService.GetRelations(System.String)">
+            <summary>
+                Find records that refer to a row, such as the quests that ask for an item or the traders that sell it
+            </summary>
+            <param name="rowId">Id of the row</param>
+            <returns>One entry per reference</returns>
+        </member>
+        <member name="T:SPTarkov.Server.Web.Services.IPasswordHasher">
+            <summary>
+            Hashes and verifies web-panel account passwords.
+            </summary>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Services.IPasswordHasher.Hash(System.String)">
+            <summary>
+            Hashes a plaintext password into a hash suitable for storage.
+            </summary>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Services.IPasswordHasher.Verify(System.String,System.String,System.Boolean@)">
+            <summary>
+            Verifies a plaintext password against a previously stored encoded hash. Returns false for a malformed or
+            corrupted hash.
+            </summary>
+            <param name="password">The plaintext password supplied at login.</param>
+            <param name="encodedHash">The stored encoded hash to verify against.</param>
+            <param name="needsRehash">
+            True when the password was correct but the stored hash was produced with cost parameters that differ from the
+            current ones, so the caller should re-hash and persist it. Always false on a failed verification.
+            </param>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Services.IPasswordHasher.IsEncodedHash(System.String)">
+            <summary>
+            Returns true when the supplied value is already one of this hasher's encoded hashes, rather than a plaintext
+            secret. Used to detect pre-hashing credentials that still need migrating.
+            </summary>
+        </member>
+        <member name="P:SPTarkov.Server.Web.Services.IPasswordHasher.DummyHash">
+            <summary>
+            A throwaway hash whose verification cost matches a real one. Verify a failed login against this so response
+            timing is the same whether the supplied username exists.
+            </summary>
+        </member>
+        <member name="T:SPTarkov.Server.Web.Services.ItemGiveService">
+            <summary>
+                Sends items to a player's mailbox and TarCoins to their balance. A player in game gets both straight away
+            </summary>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Services.ItemGiveService.#ctor(SPTarkov.Server.Core.Models.Spt.Tables.TemplateTable,SPTarkov.Server.Core.Helpers.Items.ItemHelper,SPTarkov.Server.Core.Helpers.Profile.InventoryHelper,SPTarkov.Server.Core.Helpers.Items.PresetHelper,SPTarkov.Server.Core.Services.Items.ItemFilterService,SPTarkov.Server.Core.Services.Locales.LocaleService,SPTarkov.Server.Core.Services.Commerce.MailSendService,SPTarkov.Server.Core.Services.Commerce.TarcoinStoreService,SPTarkov.Server.Core.Servers.SaveServer,SPTarkov.Server.Core.Utils.Cloners.ICloner)">
+            <summary>
+                Sends items to a player's mailbox and TarCoins to their balance. A player in game gets both straight away
+            </summary>
+        </member>
+        <member name="F:SPTarkov.Server.Web.Services.ItemGiveService.MaxItemsPerDelivery">
+            <summary>
+                Most separate items one mail may hold and still open in the game
+            </summary>
+        </member>
+        <member name="P:SPTarkov.Server.Web.Services.ItemGiveService.Categories">
+            <summary>
+                Top level handbook categories that hold at least one giveable item, by name
+            </summary>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Services.ItemGiveService.Search(System.String,System.String,System.Int32)">
+            <summary>
+                Find items by name, short name or template id
+            </summary>
+            <param name="query">Text to look for, null to list a whole category</param>
+            <param name="categoryId">Top level handbook category to search in, null for all of them</param>
+            <param name="limit">Most results to return</param>
+            <returns>Matching items with the closest names first</returns>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Services.ItemGiveService.IsTarcoin(SPTarkov.Server.Web.Models.Profiles.GiveItemLine)">
+            <summary>
+                Check whether a line goes to the TarCoin balance instead of the mailbox
+            </summary>
+            <param name="line">Item and count</param>
+            <returns>True for TarCoins</returns>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Services.ItemGiveService.CountMailItems(SPTarkov.Server.Web.Models.Profiles.GiveItemLine)">
+            <summary>
+                Count how many separate items a line becomes in the mail
+            </summary>
+            <param name="line">Item and count</param>
+            <returns>Number of stacks, or the count for items that do not stack. TarCoins take no room in the mail</returns>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Services.ItemGiveService.GiveAsync(SPTarkov.Server.Core.Models.Common.MongoId,System.Collections.Generic.IReadOnlyList{SPTarkov.Server.Web.Models.Profiles.GiveItemLine},System.String,System.Boolean)">
+            <summary>
+                Mail the items to the player as one system message, add TarCoins to their balance and save the profile
+            </summary>
+            <param name="profileId">Player to send to</param>
+            <param name="lines">Items and counts</param>
+            <param name="message">Message text shown with the delivery</param>
+            <param name="foundInRaid">Mark the items found in raid. Money and ammo never are</param>
+            <returns>How many items were mailed</returns>
+        </member>
+        <member name="T:SPTarkov.Server.Web.Services.ProfileEditorService">
+            <summary>
+                Builds edit models for SIC profile editing and writes back only what the admin changed
+            </summary>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Services.ProfileEditorService.#ctor(SPTarkov.Server.Core.Servers.SaveServer,SPTarkov.Server.Core.Helpers.Profile.ProfileHelper,SPTarkov.Server.Core.Servers.Ws.SptWebSocketConnectionHandler,SPTarkov.Server.Core.Services.Profile.ProfileActivityService,SPTarkov.Server.Core.Helpers.Server.NotificationSendHelper,SPTarkov.Server.Core.Helpers.Quest.QuestHelper,SPTarkov.Server.Web.Services.QuestReachService,SPTarkov.Server.Core.Helpers.Quest.QuestVariableHelper,SPTarkov.Server.Core.Helpers.Traders.TraderHelper,SPTarkov.Server.Core.Controllers.HideoutController,SPTarkov.Server.Core.Routers.EventOutputHolder,SPTarkov.Server.Core.Helpers.Profile.PrestigeHelper,SPTarkov.Server.Core.Helpers.Commerce.RewardHelper,SPTarkov.Server.Core.Models.Spt.Tables.TemplateTable,SPTarkov.Server.Core.Models.Spt.Tables.HideoutTable,SPTarkov.Server.Core.Models.Spt.Tables.GlobalTable,SPTarkov.Server.Core.Models.Spt.Tables.TradersTable,SPTarkov.Server.Core.Services.Locales.LocaleService,SPTarkov.Server.Web.Services.QuestCatalogService)">
+            <summary>
+                Builds edit models for SIC profile editing and writes back only what the admin changed
+            </summary>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Services.ProfileEditorService.IsOnline(SPTarkov.Server.Core.Models.Common.MongoId)">
+            <summary>
+                Check whether the player has the game open. A running game can overwrite edits made here
+            </summary>
+            <param name="profileId">Profile to check</param>
+            <returns>True while the game is running</returns>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Services.ProfileEditorService.IsInRaid(SPTarkov.Server.Core.Models.Common.MongoId)">
+            <summary>
+                Check whether the player is in a raid. The raid end overwrites edits to XP, skills and traders
+            </summary>
+            <param name="profileId">Profile to check</param>
+            <returns>True while the player is in a raid</returns>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Services.ProfileEditorService.SaveEditsAsync(SPTarkov.Server.Web.Models.Profiles.ProfileEditModel,SPTarkov.Server.Web.Models.Profiles.ProfileEditModel)">
+            <summary>
+                Apply the fields that differ between the model the editor was opened with and the edited one, then save.
+                Untouched fields keep whatever the game wrote since the editor opened
+            </summary>
+            <param name="original">Model the editor was opened with</param>
+            <param name="edited">Model as the admin left it</param>
+            <returns>Notes about changes the server adjusted</returns>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Services.ProfileEditorService.GrantPrestigeAsync(SPTarkov.Server.Core.Models.Common.MongoId,System.Int32,System.Boolean)">
+            <summary>
+                Raise a profile's prestige
+            </summary>
+            <param name="profileId">Profile to raise</param>
+            <param name="targetLevel">Prestige level to end up at</param>
+            <param name="fullWipe">True to wipe the profile and grant the prestige when its character is created again</param>
+        </member>
+        <member name="T:SPTarkov.Server.Web.Services.ProfileOverviewBuilder">
+            <summary>
+                Read only summaries of profiles for the SIC profile list and overview
+            </summary>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Services.ProfileOverviewBuilder.#ctor(SPTarkov.Server.Core.Models.Spt.Tables.TemplateTable,SPTarkov.Server.Web.Services.QuestCatalogService,SPTarkov.Server.Web.Services.QuestReachService,SPTarkov.Server.Web.Services.WebLocalizationService)">
+            <summary>
+                Read only summaries of profiles for the SIC profile list and overview
+            </summary>
+        </member>
+        <member name="T:SPTarkov.Server.Web.Services.QuestCatalogService">
+            <summary>
+                Read only quest data for the quest editor, including quests and traders that mods add. Story tasks and hidden
+                helper quests are left out
+            </summary>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Services.QuestCatalogService.#ctor(SPTarkov.Server.Core.Models.Spt.Tables.TemplateTable,SPTarkov.Server.Core.Models.Spt.Tables.TradersTable,SPTarkov.Server.Core.Helpers.Items.ItemHelper,SPTarkov.Server.Core.Helpers.Profile.InventoryHelper,SPTarkov.Server.Core.Services.Locales.LocaleService,SPTarkov.Server.Core.Services.Image.ImageRouterService)">
+            <summary>
+                Read only quest data for the quest editor, including quests and traders that mods add. Story tasks and hidden
+                helper quests are left out
+            </summary>
+        </member>
+        <member name="T:SPTarkov.Server.Web.Services.QuestReachService">
+            <summary>
+                Tells which quests a player has played or can still unlock
+            </summary>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Services.QuestReachService.#ctor(SPTarkov.Server.Core.Models.Spt.Tables.TemplateTable,SPTarkov.Server.Core.Helpers.Quest.QuestAvailabilityHelper,SPTarkov.Server.Core.Models.Spt.Config.QuestConfig)">
+            <summary>
+                Tells which quests a player has played or can still unlock
+            </summary>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Services.QuestReachService.GetReachableQuests(SPTarkov.Server.Core.Models.Eft.Common.PmcData)">
+            <summary>
+                Get the quests a player has played or can still unlock. Quests of an event that is off are left out, as in the game
+            </summary>
+            <param name="pmc">PMC to check</param>
+            <returns>Ids of those quests</returns>
+        </member>
+        <member name="T:SPTarkov.Server.Web.Services.SicAuthenticationStateProvider">
+            <summary>
+                Signs open tabs out when their user was deleted, changed role or got a new password
+            </summary>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Services.SicAuthenticationStateProvider.#ctor(Microsoft.Extensions.Logging.ILoggerFactory,SPTarkov.Server.Web.Services.AuthService)">
+            <summary>
+                Signs open tabs out when their user was deleted, changed role or got a new password
+            </summary>
+        </member>
+        <member name="T:SPTarkov.Server.Web.Services.SignInThrottle">
+            <summary>
+                Makes an address wait longer after each wrong password
+            </summary>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Services.SignInThrottle.#ctor(System.TimeProvider)">
+            <summary>
+                Makes an address wait longer after each wrong password
+            </summary>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Services.SignInThrottle.Begin(System.String)">
+            <summary>
+                Count a try. Call this before checking the password, so tries sent at the same time are all counted
+            </summary>
+            <param name="address">Address the try came from</param>
+            <returns>How long the address still has to wait, zero when the password may be checked</returns>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Services.SignInThrottle.Clear(System.String)">
+            <summary>
+                Forget the tries of an address after it gave the right password
+            </summary>
+            <param name="address">Address to forget</param>
+        </member>
+        <member name="T:SPTarkov.Server.Web.Services.StoryEditorService">
+            <summary>
+                Shows a player's story and moves it forward through the game's own quest code, the way playing it would
+            </summary>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Services.StoryEditorService.#ctor(SPTarkov.Server.Core.Servers.SaveServer,SPTarkov.Server.Core.Helpers.Profile.ProfileHelper,SPTarkov.Server.Web.Services.ProfileEditorService,SPTarkov.Server.Core.Controllers.QuestController,SPTarkov.Server.Core.Helpers.Quest.QuestHelper,SPTarkov.Server.Core.Helpers.Quest.QuestAvailabilityHelper,SPTarkov.Server.Core.Helpers.Quest.MainStoryChapterHelper,SPTarkov.Server.Core.Helpers.Server.NotificationSendHelper,SPTarkov.Server.Core.Services.Commerce.MailSendService,SPTarkov.Server.Core.Routers.EventOutputHolder,SPTarkov.Server.Web.Services.QuestCatalogService,SPTarkov.Server.Web.Services.StoryUndoStore,SPTarkov.Server.Core.Services.Locales.LocaleService,SPTarkov.Server.Core.Models.Spt.Tables.TemplateTable,SPTarkov.Server.Core.Utils.TimeUtil,SPTarkov.Server.Core.Utils.JsonUtil)">
+            <summary>
+                Shows a player's story and moves it forward through the game's own quest code, the way playing it would
+            </summary>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Services.StoryEditorService.IsStoryLocked(SPTarkov.Server.Core.Models.Common.MongoId)">
+            <summary>
+                Check whether the game hides the story from this player. It does for profiles from before 1.0
+            </summary>
+            <param name="profileId">Profile to check</param>
+            <returns>True when the player gets no story until they wipe</returns>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Services.StoryEditorService.GetChapters(SPTarkov.Server.Core.Models.Common.MongoId)">
+            <summary>
+                Get every story chapter with the player's progress. Nothing in the profile changes
+            </summary>
+            <param name="profileId">Profile to read</param>
+            <returns>Chapters in the order of the game's journal</returns>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Services.StoryEditorService.FinishTaskAsync(SPTarkov.Server.Core.Models.Common.MongoId,SPTarkov.Server.Core.Models.Common.MongoId)">
+            <summary>
+                Finish one task that is running or on offer, with its rewards, and start what follows it
+            </summary>
+            <param name="profileId">Profile to change</param>
+            <param name="taskId">Task to finish</param>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Services.StoryEditorService.FinishChapterAsync(SPTarkov.Server.Core.Models.Common.MongoId,System.String)">
+            <summary>
+                Play a chapter to its end, or to the last mission of an ending. It stops early where the player's level or
+                traders hold it back
+            </summary>
+            <param name="profileId">Profile to change</param>
+            <param name="routeId">Route to play</param>
+            <returns>How far the chapter got</returns>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Services.StoryEditorService.GetLastChange(SPTarkov.Server.Core.Models.Common.MongoId)">
+            <summary>
+                Get the newest change to the player's story
+            </summary>
+            <param name="profileId">Profile to look up</param>
+            <returns>The change, or null when there is none</returns>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Services.StoryEditorService.UndoAsync(SPTarkov.Server.Core.Models.Common.MongoId)">
+            <summary>
+                Put the story back to where it was before the newest change. The player keeps the rewards they got
+            </summary>
+            <param name="profileId">Profile to change</param>
+        </member>
+        <member name="T:SPTarkov.Server.Web.Services.StoryUndoStore">
+            <summary>
+                Keeps the last changes made to each profile's story on disk
+            </summary>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Services.StoryUndoStore.#ctor(SPTarkov.Server.Core.Utils.FileUtil,SPTarkov.Server.Core.Utils.JsonUtil)">
+            <summary>
+                Keeps the last changes made to each profile's story on disk
+            </summary>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Services.StoryUndoStore.Load(SPTarkov.Server.Core.Models.Common.MongoId)">
+            <summary>
+                Get the changes that can be undone
+            </summary>
+            <param name="profileId">Profile to look up</param>
+            <returns>Changes with the newest last</returns>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Services.StoryUndoStore.SaveAsync(SPTarkov.Server.Core.Models.Common.MongoId,System.Collections.Generic.List{SPTarkov.Server.Web.Models.Profiles.StoryUndoEntry})">
+            <summary>
+                Write the changes of a profile, dropping the oldest ones over the limit
+            </summary>
+            <param name="profileId">Profile they belong to</param>
+            <param name="entries">Changes with the newest last</param>
+        </member>
+        <member name="M:SPTarkov.Server.Web.SPTWeb.ApplyConfigPresetsBeforeModsLoad(Microsoft.AspNetCore.Builder.WebApplication)">
+            <summary>
+                Set preset values in mod configs before mods load, for mods that only read their config while loading
+            </summary>
+            <param name="app">App the mods are registered in</param>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Utils.ConfigJsonLabels.Humanize(System.String)">
+            <summary>
+                Turn a config key such as botRolesWithDogTags into a label such as "Bot roles with dog tags"
+            </summary>
+            <param name="key">Property name or index</param>
+            <returns>The label, or the key itself for ids, indexes and keys without letters</returns>
+        </member>
+        <member name="T:SPTarkov.Server.Web.Utils.LocalVisitor">
+            <summary>
+                Tells visitors on the server PC apart from everyone else
+            </summary>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Utils.LocalVisitor.UseLocalVisitorDetection(Microsoft.AspNetCore.Builder.IApplicationBuilder)">
+            <summary>
+                Remember for each request whether it came from this PC. Must be added before the forwarded headers middleware,
+                which replaces the connection address with one the visitor can make up
+            </summary>
+            <param name="app">App to add it to</param>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Utils.LocalVisitor.IsLocal(Microsoft.AspNetCore.Http.HttpContext)">
+            <summary>
+                Check whether a request was remembered as coming from this PC
+            </summary>
+            <param name="context">Request to check</param>
+            <returns>False for every request when the detection was not added</returns>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Utils.LocalVisitor.IsDirectLocalRequest(Microsoft.AspNetCore.Http.HttpContext)">
+            <summary>
+                Check whether a request came from this PC without a proxy in between
+            </summary>
+            <param name="context">Request with its original connection address</param>
+            <returns>True when it used localhost or an IP address from this PC</returns>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Utils.ModPageLabels.GetInitials(System.String)">
+            <summary>
+                Get two letters for a mod's badge, so "Lots of Loot Redux" reads LL and "SAIN" reads SA
+            </summary>
+            <param name="name">Mod name</param>
+            <returns>The letters in capitals</returns>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Utils.QuestTexts.AddTo(System.Collections.Generic.Dictionary{System.String,System.String},System.Collections.Generic.IEnumerable{SPTarkov.Server.Core.Models.Eft.Common.Tables.Quest},System.String)">
+            <summary>
+                Add the texts quests carry themselves to a locale. Descriptions and objectives are only found there
+            </summary>
+            <param name="locale">Locale to start from. Its texts win over those of a quest</param>
+            <param name="quests">Quests to read</param>
+            <param name="language">Language to read, with English used where a quest lacks it</param>
+            <returns>A new locale holding both</returns>
+        </member>
+        <member name="T:SPTarkov.Server.Web.Utils.StoryRoutes">
+            <summary>
+                The ways to play each story chapter
+            </summary>
+        </member>
+        <member name="M:SPTarkov.Server.Web.Utils.StoryRoutes.For(SPTarkov.Server.Core.Models.Common.MongoId)">
+            <summary>
+                Get the ways to play a chapter
+            </summary>
+            <param name="chapterId">Chapter to look up</param>
+            <returns>Its routes, empty when it can only be played task by task</returns>
+        </member>
+    </members>
+</doc>
