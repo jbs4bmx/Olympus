@@ -1,0 +1,48 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <Platforms>AnyCPU;x64</Platforms>
+    <Title>Mount Olympus</Title>
+    <Authors>jbs4bmx</Authors>
+    <Copyright>jbs4bmx 2018-2026</Copyright>
+    <AssemblyVersion></AssemblyVersion>
+    <FileVersion></FileVersion>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <Version>5.0.0.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="Misc\**" />
+    <Compile Remove="Properties\**" />
+    <EmbeddedResource Remove="Misc\**" />
+    <EmbeddedResource Remove="Properties\**" />
+    <None Remove="Misc\**" />
+    <None Remove="Properties\**" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <!-- Folder holding the SPT server DLLs (SPT_Runtime). Override with /p:SptServer=... if needed. -->
+    <SptServer Condition="'$(SptServer)' == ''">H:\Tarky Server\SPT_Runtime</SptServer>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- SPT 5.0 renamed the server assemblies to SPTushonka.*; 4.1 used SPTarkov.*.
+         Wildcards pick up whichever set is in the runtime folder. -->
+    <Reference Include="$(SptServer)\SPTushonka.*.dll" />
+    <Reference Include="$(SptServer)\SPTarkov.*.dll" />
+    <Reference Include="$(SptServer)\SPT.Server.dll" />
+    <Reference Include="$(SptServer)\SemanticVersioning.dll" />
+    <Reference Include="$(SptServer)\System.IO.Hashing.dll" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="LICENSE">
+      <Pack>True</Pack>
+      <PackagePath>\</PackagePath>
+    </None>
+  </ItemGroup>
+
+</Project>
