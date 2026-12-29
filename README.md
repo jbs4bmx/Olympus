@@ -9,7 +9,7 @@
 <br />
 <div align="center">
   <a href="https://github.com/jbs4bmx/Olympus">
-    <img src="./images/AOBanner.png" alt="logo" width="640" height="320">
+    <img src="./images/icons/AOBanner.png" alt="logo" width="640" height="320">
   </a>
 
   <h3 align="center">AssAssIn's Olympus</h3>
