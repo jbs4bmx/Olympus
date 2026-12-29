@@ -1,5 +1,33 @@
 # CHANGE LOG
 
+[Version: 5.0.0]
+
+Changes:
+
+Update: Support SPT 5.0 (SPTushonka). Server packages moved to SPTushonka.* and mod SptVersion set to ~5.0.0.
+
+
+Add: Ares' magazines for the vanilla IWI Uzi Pro SMG and Pistol (Jaeger, loyalty level 3).
+
+  *Fix: Apollo's CMS now restores destroyed (blackened) limbs. Reworked on a stimulator base: single-use, no HP resource drain, body-part priority, small max-HP penalty on restored limbs.
+  
+  *Fix: SetAllMagsLoyaltyLevelOne now works. All Ares' mags sold by Jaeger are set to loyalty level 1 when enabled.
+
+Add: EnableWTTArmoryMags config option. Set to false if WTT-Armory is not installed (covers Armory and XM109 mags).
+
+Add: EnableWTTBackportMags config option. Set to false if WTT Content Backport is not installed.
+ 
+  *Fix: Firearms from mods that are not installed no longer stop the rest of the mag-to-firearm associations from being applied.
+
+Add: Magazine compatibility for WTT-Armory weapons, WTT Content Backport weapons, CheyTac variants and an experimental XM109 mag.
+  
+  *Fix: Mag-to-firearm association schedules itself after all other mods have loaded (PostLoad).
+
+
+Thanks:
+
+Contributor: FLIGHTxS4L
+
 ## [Version: 4.1.3.10]
 Changes:
   * Add: Support for WTT firearms. (credit: FLIGHTxS4L)
