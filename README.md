@@ -36,7 +36,7 @@
 This is a re-worked version of AssAssIn's Olympus mod for SPT. This mod adds rigs, armor, a helmet, a backpack, stimulants, and magazines with OP properties. The items are all sold by Therapist, Ragman, or Jaeger depending on what type of item they are.
 
 ### Items Added
-**Ares' Magazines (80 in total):**
+**Ares' Magazines (130 in total):**
   - Configurable capacity.
   - OP Accuracy.
   - OP Ergonomics.
@@ -208,8 +208,14 @@ The values that you see in the example below are the default values of the mod.<
 	// Chance for a mag to malfunction when used. (0 = 0% Chance; 1.0 = 100% Chance)
 	"MalfunctionChance": 0,
 
-	// Make it easier to get better mags? Sets all mags to loyalty level 1 if true. (WIP: May not work properly)
+	// Make it easier to get better mags? Sets all Olympus mags sold by Jaeger to loyalty level 1 if true.
 	"SetAllMagsLoyaltyLevelOne": false,
+
+	// Sell Ares' mags for WTT-Armory weapons? Set to false if you don't have WTT-Armory installed.
+	"EnableWTTArmoryMags": false,
+
+	// Sell Ares' mags for WTT Content Backport weapons? Set to false if you don't have WTT Content Backport installed.
+	"EnableWTTBackportMags": false,
 
 
 	//==BLACKLISTCONFIG========================================================
@@ -245,9 +251,6 @@ The values that you see in the example below are the default values of the mod.<
 
 **Rig 2 doesn't show armor areas**
 - A slight bug but the armor still works, I assure you. You have my "Trust Me Bro" guarantee.
-
-**Not all magazines are showing under Jaeger LL1**
-- The current option to set all magazines to LL1 is a WIP. It will likely not work at this time.
 
 Suggest changes or report issues here: [ISSUES](https://github.com/jbs4bmx/Olympus/issues).
 
