@@ -120,8 +120,8 @@ This mod currently supports WTT firearms as of version 4.1.3.10 (Credit: FLIGHTx
 ## Getting Started
 
 ### Prerequisites
-- SPT 4.0.0+
-- EFT 40087 installed
+- SPT 5.0.0+
+- EFT 48982 installed
 
 ### Installation
 1. Download the latest release from the [Releases](https://github.com/jbs4bmx/Olympus/releases) page..
