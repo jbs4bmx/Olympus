@@ -1,9 +1,10 @@
-﻿using SPTarkov.Common.Logger;
+using SPTarkov.Common.Logger;
 using SPTarkov.DI.Annotations;
 using SPTarkov.Server.Core.DI;
 using SPTarkov.Server.Core.Helpers.Server;
 using SPTarkov.Server.Core.Models.Eft.Common.Tables;
 using SPTarkov.Server.Core.Models.Spt.Mod;
+using SPTarkov.Server.Core.Models.Spt.Tables;
 using SPTarkov.Server.Core.Services.Modding.Custom;
 using System.Reflection;
 using static MountOlympus.Olympus;
@@ -11,8 +12,23 @@ using static MountOlympus.Olympus;
 namespace MountOlympus.Helpers;
 
 [Injectable(TypePriority = OnLoadOrder.Preload + 1003)]
-internal class AddItemsMagsHelper(SptLogger<AddItemsMagsHelper> logger, CustomItemService customItemService, ModHelper modHelper)
+internal class AddItemsMagsHelper(SptLogger<AddItemsMagsHelper> logger, CustomItemService customItemService, ModHelper modHelper, TemplateTable templateTable)
 {
+    // IDs of optional mags that were actually created (their source item exists in this install).
+    public static readonly HashSet<string> CreatedOptionalMags = new();
+
+    private void CreateIfSourceExists(NewItemFromCloneDetails details, string label)
+    {
+        if (templateTable.Items?.ContainsKey(details.ItemTplToClone) != true)
+        {
+            logger.Warning($"[Olympus][AddItemsMagsHelper] Skipped {label}: source item {details.ItemTplToClone} not found in this install.");
+            return;
+        }
+        customItemService.CreateItemFromClone(details);
+        CreatedOptionalMags.Add(details.NewId.ToString());
+        logger.Info($"[Olympus][AddItemsMagsHelper] Created Item: {label}");
+    }
+
     public void Apply()
     {
         var pathToMod = System.IO.Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location)!;
@@ -30,6 +46,10 @@ internal class AddItemsMagsHelper(SptLogger<AddItemsMagsHelper> logger, CustomIt
         if (debug) logger.Info($"[Olympus][AddItemsMagsHelper] Created Item: ArUzi");
         customItemService.CreateItemFromClone(ArUziPro(cfgPath!));
         if (debug) logger.Info($"[Olympus][AddItemsMagsHelper] Created Item: ArUziPro");
+        // Belt-fed machine guns and the AK-50 (vanilla in SPT 5.0)
+        CreateIfSourceExists(ArM60(cfgPath!), "ArM60");
+        CreateIfSourceExists(ArPK(cfgPath!), "ArPK");
+        CreateIfSourceExists(ArAK50(cfgPath!), "ArAK50");
         customItemService.CreateItemFromClone(ArVPO(cfgPath!));
         if (debug) logger.Info($"[Olympus][AddItemsMagsHelper] Created Item: ArVPO");
         customItemService.CreateItemFromClone(Ar9A91(cfgPath!));
@@ -10654,6 +10674,233 @@ internal class AddItemsMagsHelper(SptLogger<AddItemsMagsHelper> logger, CustomIt
                     Name = "Ares' XM109 Mag",
                     ShortName = "AresXM109",
                     Description = "Ares' XM109 250-rd Magazine"
+                }
+            },
+            HandbookPriceRoubles = 3960,
+            HandbookParentId = "5b5f754a86f774094242f19b",
+            FleaPriceRoubles = 3100
+        };
+    }
+
+    public static NewItemFromCloneDetails ArM60(ModConfig cfgPath)
+    {
+        return new NewItemFromCloneDetails
+        {
+            NewId = "e625ac7f07490228d7d75077",
+            NewItemName = "ArM60",
+            ParentId = "5448bc234bdc2d3c308b4569",
+            OverrideProperties = new TemplateItemProperties
+            {
+                Accuracy = cfgPath.AccuracyBonusAmount,
+                BackgroundColor = "green",
+                Cartridges =
+                [
+                    new Slot
+                    {
+                        Id = "660ea4453786cc0af808a1be",
+                        MaxCount = 500,
+                        Name = "cartridges",
+                        Parent = "e625ac7f07490228d7d75077",
+                        Prototype = "5748538b2459770af276a261",
+                        Properties = new SlotProperties
+                        {
+                            Filters =
+                            [
+                                new SlotFilter
+                                {
+                                    Filter =
+                                    [
+                                        "5a6086ea4f39f99cd479502f",
+                                        "5a608bf24f39f98ffc77720e",
+                                        "58dd3ad986f77403051cba8f",
+                                        "5e023e53d4353e3302577c4c",
+                                        "5efb0c1bd79ff02a1f5e68d9",
+                                        "5e023e6e34d52a55c3304f71",
+                                        "5e023e88277cce2b522ff2b1",
+                                        "6529243824cbe3c74a05e5c1",
+                                        "6529302b8c26af6326029fb7",
+                                        "6768c25aa7b238f14a08d3f6"
+                                    ]
+                                }
+                            ]
+                        }
+                    }
+                ],
+                CheckOverride = 0,
+                CheckTimeModifier = -5,
+                Description = "Ares' 7.62x51 M60 500-rd Magazine",
+                Durability = 100,
+                Ergonomics = cfgPath.ErgoIncreaseAmount,
+                ExamineExperience = 100,
+                ExaminedByDefault = false,
+                LoadUnloadModifier = -5,
+                LootExperience = 50,
+                Loudness = 0,
+                MalfunctionChance = cfgPath.MalfunctionChance,
+                Name = "AresM60Mag",
+                Recoil = cfgPath.RecoilReductionAmount,
+                ShortName = "ArM60",
+                Velocity = cfgPath.VelocityIncreaseAmount,
+                VisibleAmmoRangesString = "1-500",
+                Weight = 0.005
+            },
+            ItemTplToClone = "660ea4453786cc0af808a1be",
+            Locales = new Dictionary<string, LocaleDetails>
+            {
+                ["en"] = new LocaleDetails
+                {
+                    Name = "Ares' 7.62x51 M60 Feed Tray",
+                    ShortName = "ArM60",
+                    Description = "Ares' 7.62x51 M60 500-rd Magazine"
+                }
+            },
+            HandbookPriceRoubles = 3960,
+            HandbookParentId = "5b5f754a86f774094242f19b",
+            FleaPriceRoubles = 3100
+        };
+    }
+
+    public static NewItemFromCloneDetails ArPK(ModConfig cfgPath)
+    {
+        return new NewItemFromCloneDetails
+        {
+            NewId = "3da1aabb1a94da692638d445",
+            NewItemName = "ArPK",
+            ParentId = "5448bc234bdc2d3c308b4569",
+            OverrideProperties = new TemplateItemProperties
+            {
+                Accuracy = cfgPath.AccuracyBonusAmount,
+                BackgroundColor = "green",
+                Cartridges =
+                [
+                    new Slot
+                    {
+                        Id = "8ae3b9e3811e9a55ae13a5ed",
+                        MaxCount = 250,
+                        Name = "cartridges",
+                        Parent = "3da1aabb1a94da692638d445",
+                        Prototype = "5748538b2459770af276a261",
+                        Properties = new SlotProperties
+                        {
+                            Filters =
+                            [
+                                new SlotFilter
+                                {
+                                    Filter =
+                                    [
+                                        "5e023d34e8a400319a28ed44",
+                                        "5e023d48186a883be655e551",
+                                        "5e023cf8186a883be655e54f",
+                                        "59e77a2386f7742ee578960a",
+                                        "5887431f2459777e1612938f",
+                                        "560d61e84bdc2da74d8b4571",
+                                        "64b8f7c241772715af0f9c3d",
+                                        "64b8f7968532cf95ee0a0dbf",
+                                        "64b8f7b5389d7ffd620ccba2"
+                                    ]
+                                }
+                            ]
+                        }
+                    }
+                ],
+                CheckOverride = 0,
+                CheckTimeModifier = -5,
+                Description = "Ares' 7.62x54R PK 250-rd Box",
+                Durability = 100,
+                Ergonomics = cfgPath.ErgoIncreaseAmount,
+                ExamineExperience = 100,
+                ExaminedByDefault = false,
+                LoadUnloadModifier = -5,
+                LootExperience = 50,
+                Loudness = 0,
+                MalfunctionChance = cfgPath.MalfunctionChance,
+                Name = "AresPKMag",
+                Recoil = cfgPath.RecoilReductionAmount,
+                ShortName = "ArPK",
+                Velocity = cfgPath.VelocityIncreaseAmount,
+                VisibleAmmoRangesString = "1-250",
+                Weight = 0.005
+            },
+            ItemTplToClone = "646372518610c40fc20204e8",
+            Locales = new Dictionary<string, LocaleDetails>
+            {
+                ["en"] = new LocaleDetails
+                {
+                    Name = "Ares' 7.62x54R PK Box",
+                    ShortName = "ArPK",
+                    Description = "Ares' 7.62x54R PK 250-rd Box"
+                }
+            },
+            HandbookPriceRoubles = 3960,
+            HandbookParentId = "5b5f754a86f774094242f19b",
+            FleaPriceRoubles = 3100
+        };
+    }
+
+    public static NewItemFromCloneDetails ArAK50(ModConfig cfgPath)
+    {
+        return new NewItemFromCloneDetails
+        {
+            NewId = "dc1b7f216305ab1189da57ab",
+            NewItemName = "ArAK50",
+            ParentId = "5448bc234bdc2d3c308b4569",
+            OverrideProperties = new TemplateItemProperties
+            {
+                Accuracy = cfgPath.AccuracyBonusAmount,
+                BackgroundColor = "green",
+                Cartridges =
+                [
+                    new Slot
+                    {
+                        Id = "67d418d0ffb910d21f04720e",
+                        MaxCount = 250,
+                        Name = "cartridges",
+                        Parent = "dc1b7f216305ab1189da57ab",
+                        Prototype = "5748538b2459770af276a261",
+                        Properties = new SlotProperties
+                        {
+                            Filters =
+                            [
+                                new SlotFilter
+                                {
+                                    Filter =
+                                    [
+                                        "67d41936f378a36c4706eeb9",
+                                        "67dc212493ce32834b0fa446",
+                                        "67dc255ee3028a8b120efc48",
+                                        "67dc2648ba5b79876906a166"
+                                    ]
+                                }
+                            ]
+                        }
+                    }
+                ],
+                CheckOverride = 0,
+                CheckTimeModifier = -5,
+                Description = "Ares' .50 BMG AK-50 250-rd Magazine",
+                Durability = 100,
+                Ergonomics = cfgPath.ErgoIncreaseAmount,
+                ExamineExperience = 100,
+                ExaminedByDefault = false,
+                LoadUnloadModifier = -5,
+                LootExperience = 50,
+                Loudness = 0,
+                MalfunctionChance = cfgPath.MalfunctionChance,
+                Name = "AresAK50Mag",
+                Recoil = cfgPath.RecoilReductionAmount,
+                ShortName = "ArAK50",
+                Velocity = 30,
+                VisibleAmmoRangesString = "1-250",
+                Weight = 0.005
+            },
+            ItemTplToClone = "67d418d0ffb910d21f04720e",
+            Locales = new Dictionary<string, LocaleDetails>
+            {
+                ["en"] = new LocaleDetails
+                {
+                    Name = "Ares' .50 BMG AK-50 Magazine",
+                    ShortName = "ArAK50",
+                    Description = "Ares' .50 BMG AK-50 250-rd Magazine"
                 }
             },
             HandbookPriceRoubles = 3960,

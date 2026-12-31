@@ -1,10 +1,11 @@
-﻿using SPTarkov.Common.Logger;
+using SPTarkov.Common.Logger;
 using SPTarkov.DI.Annotations;
 using SPTarkov.Server.Core.DI;
 using SPTarkov.Server.Core.Helpers.Server;
 using SPTarkov.Server.Core.Models.Eft.Common.Tables;
 using SPTarkov.Server.Core.Models.Enums;
 using SPTarkov.Server.Core.Models.Spt.Mod;
+using SPTarkov.Server.Core.Models.Spt.Tables;
 using SPTarkov.Server.Core.Services.Modding.Custom;
 using System.Reflection;
 using static MountOlympus.Olympus;
@@ -12,8 +13,11 @@ using static MountOlympus.Olympus;
 namespace MountOlympus.Helpers;
 
 [Injectable(TypePriority = OnLoadOrder.Preload + 1002)]
-internal class AddItemsRigsHelper(SptLogger<AddItemsRigsHelper> logger, CustomItemService customItemService, ModHelper modHelper)
+internal class AddItemsRigsHelper(SptLogger<AddItemsRigsHelper> logger, CustomItemService customItemService, ModHelper modHelper, TemplateTable templateTable)
 {
+    private const string AthenaFallbackClone = "5ca21c6986f77479963115a7";
+    private const string HermesFallbackClone = "5e00c1ad86f774747333222c";
+
     public void Apply()
     {
         var pathToMod = System.IO.Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location)!;
@@ -21,7 +25,15 @@ internal class AddItemsRigsHelper(SptLogger<AddItemsRigsHelper> logger, CustomIt
 
         var debug = cfgPath?.EnableDebugLogging == true;
 
-        customItemService.CreateItemFromClone(Athena(cfgPath!));
+        // Model sources: FORT Redut-M (Prisoner of the Arena) / Atlant Titan Aramid (Rudiarius), both added by WTT Content Backport.
+        // If those items don't exist in this database, fall back to the original vanilla models.
+        var athena = Athena(cfgPath!);
+        if (templateTable.Items?.ContainsKey(athena.ItemTplToClone) != true)
+        {
+            logger.Warning($"[Olympus][AddItemsRigsHelper] Armor model {athena.ItemTplToClone} not found; using fallback model.");
+            athena.ItemTplToClone = AthenaFallbackClone;
+        }
+        customItemService.CreateItemFromClone(athena);
         if (debug) logger.Info($"[Olympus][AddItemsRigsHelper] Created Item: Athena");
         customItemService.CreateItemFromClone(AtSatch());
         if (debug) logger.Info($"[Olympus][AddItemsRigsHelper] Created Item: AtSatch");
@@ -29,7 +41,13 @@ internal class AddItemsRigsHelper(SptLogger<AddItemsRigsHelper> logger, CustomIt
         if (debug) logger.Info($"[Olympus][AddItemsRigsHelper] Created Item: Herc1");
         customItemService.CreateItemFromClone(Herc2(cfgPath!));
         if (debug) logger.Info($"[Olympus][AddItemsRigsHelper] Created Item: Herc2");
-        customItemService.CreateItemFromClone(Hermes(cfgPath!));
+        var hermes = Hermes(cfgPath!);
+        if (templateTable.Items?.ContainsKey(hermes.ItemTplToClone) != true)
+        {
+            logger.Warning($"[Olympus][AddItemsRigsHelper] Helmet model {hermes.ItemTplToClone} not found; using fallback model.");
+            hermes.ItemTplToClone = HermesFallbackClone;
+        }
+        customItemService.CreateItemFromClone(hermes);
         if (debug) logger.Info($"[Olympus][AddItemsRigsHelper] Created Item: Hermes");
     }
 
@@ -37,7 +55,7 @@ internal class AddItemsRigsHelper(SptLogger<AddItemsRigsHelper> logger, CustomIt
     {
         return new NewItemFromCloneDetails
         {
-            ItemTplToClone = "5ca21c6986f77479963115a7",
+            ItemTplToClone = "69cf9696b96c8e8d3e002925", // FORT Redut-M (Prisoner of the Arena) - from WTT Content Backport; falls back to vanilla if not installed
             NewId = "661c91744502ba91ef63c8d7",
             NewItemName = "athena_armor",
             ParentId = "5448e54d4bdc2dcc718b4568",
@@ -85,11 +103,20 @@ internal class AddItemsRigsHelper(SptLogger<AddItemsRigsHelper> logger, CustomIt
                     "RightSideChestUp",
                     "LeftSideChestDown",
                     "RightSideChestDown",
+                    "NeckFront",
                     "NeckBack",
                     "LeftUpperArm",
                     "RightUpperArm",
+                    "LeftForearm",
+                    "RightForearm",
                     "Pelvis",
-                    "PelvisBack"
+                    "PelvisBack",
+                    "LeftThigh1",
+                    "LeftThigh2",
+                    "RightThigh1",
+                    "RightThigh2",
+                    "LeftCalf",
+                    "RightCalf"
                 ],
                 ArmorPlateColliders = [],
                 SpeedPenaltyPercent = 0,
@@ -688,7 +715,7 @@ internal class AddItemsRigsHelper(SptLogger<AddItemsRigsHelper> logger, CustomIt
     {
         return new NewItemFromCloneDetails
         {
-            ItemTplToClone = "5e00c1ad86f774747333222c",
+            ItemTplToClone = "69ce70ff49b447e32200cc1c", // Atlant Titan Aramid (Rudiarius) - from WTT Content Backport; falls back to vanilla if not installed
             NewId = "661c9174a371d90e62b8f5c4",
             NewItemName = "helmet_hermes",
             ParentId = "5a341c4086f77401f2541505",
@@ -714,6 +741,8 @@ internal class AddItemsRigsHelper(SptLogger<AddItemsRigsHelper> logger, CustomIt
                 BlocksEyewear = false,
                 BlocksFaceCover = false,
                 BlocksHeadwear = false,
+                // The Titan Aramid donor lists ~45 conflicting goggles/masks/headsets; clear them so any ear, eye or face item can be worn.
+                ConflictingItems = [],
                 BluntThroughput = 0,
                 DeafStrength = "None",
                 Description = "The Helmet of Hermes protects your entire head while also making you feel light on your feet.",
@@ -786,7 +815,12 @@ internal class AddItemsRigsHelper(SptLogger<AddItemsRigsHelper> logger, CustomIt
                 ArmorColliders =
                 [
                     "ParietalHead",
-                    "BackHead"
+                    "BackHead",
+                    "HeadCommon",
+                    "Ears",
+                    "Eyes",
+                    "Jaw",
+                    "NeckFront"
                 ],
                 ArmorPlateColliders = [],
                 MousePenalty = 0,

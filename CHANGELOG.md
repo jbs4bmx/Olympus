@@ -1,5 +1,16 @@
 # CHANGE LOG
 
+## [[Version: 5.0.1]
+Changes:
+  * Update: Athena's armor now uses the FORT Redut-M (Prisoner of the Arena) model and covers the whole body.
+  * Update: Hermes' helmet now uses the Atlant Titan Aramid (Rudiarius) model, covers the full head, and works with any ear, eye or face item.
+  * Rename or delete YourServer\SPT_Runtime\user\sptappdata to reflect icon changes
+  * Add: Ares' mags for the M60E4/E6/E6 FDE, PKM/PKP/PKTM and AK-50, sold by Jaeger.
+  * Add: Mag support for the Radian Model 1 and P90 Dragon.
+  * Update: LMG mags (RPD, M249, M60, PK) now hold 500 rounds.
+  * Update: Content Backport weapons are now vanilla in SPT 5.0, so the EnableWTTBackportMags option was removed.
+
+
 ## [Version: 5.0.0]
 Changes:
   * Update: Support SPT 5.0 (SPTushonka). Server packages moved to SPTushonka.* and mod SptVersion set to ~5.0.0.
