@@ -55,7 +55,7 @@ This is a re-worked version of AssAssIn's Olympus mod for SPT. This mod adds rig
   - Configurable length of benefits.(Currently WIP)
 
 **Armor Of Athena:**
-  - Full body armor protecting the chest/back/sides/upper arms/stomach.
+  - Full body armor protecting the whole body.
   - Configurable armor protection.
   - Class 10 Armor. (The highest available.)
 
