@@ -247,23 +247,28 @@ public class Olympus(
             applyItems.AssortProcessor("5c0647fdd443bc2504c2d371", "92817fb92a313fa21ec59057", "d5315bd0f92be2d6bef83608", 5, 3960, 3);
         }
 
-        // WTT Content Backport compatibility (Jaeger)
-        if (cfgPath?.EnableWTTBackportMags != false)
-        {
-            applyItems.AssortProcessor("5c0647fdd443bc2504c2d371", "0d084425cb03c37566b8c1f4", "6b58c219e333ade0a2c5876c", 5, 3960, 3);
-            applyItems.AssortProcessor("5c0647fdd443bc2504c2d371", "ce89fa83336f1c07c1e494a1", "5b7b22e1e54a9089ec8be42b", 5, 3960, 3);
-            applyItems.AssortProcessor("5c0647fdd443bc2504c2d371", "e4e53415475b032d7dde6ee9", "946516305442cba51ffb6c01", 5, 3960, 3);
-            applyItems.AssortProcessor("5c0647fdd443bc2504c2d371", "5e8798197d76ce668b83e84d", "51be02f0c152be78e2143ffb", 5, 3960, 3);
-            applyItems.AssortProcessor("5c0647fdd443bc2504c2d371", "4cc2529d8711f4aa22315ffa", "1e21edc4e2f067d2a2f051b7", 5, 3960, 3);
-            applyItems.AssortProcessor("5c0647fdd443bc2504c2d371", "8c4d94ec908ddd3fa01ca6f6", "082ae99aa02ea03d5f4f44fe", 5, 3960, 3);
-            applyItems.AssortProcessor("5c0647fdd443bc2504c2d371", "75c571c4b1155f3a4d1ffd9d", "9d4fac0cbe9e70cb015b08bc", 5, 3960, 3);
-        }
+        // Magazines for firearms that are vanilla in SPT 5.0 (previously from WTT Content Backport) (Jaeger)
+        applyItems.AssortProcessor("5c0647fdd443bc2504c2d371", "0d084425cb03c37566b8c1f4", "6b58c219e333ade0a2c5876c", 5, 3960, 3);
+        applyItems.AssortProcessor("5c0647fdd443bc2504c2d371", "ce89fa83336f1c07c1e494a1", "5b7b22e1e54a9089ec8be42b", 5, 3960, 3);
+        applyItems.AssortProcessor("5c0647fdd443bc2504c2d371", "e4e53415475b032d7dde6ee9", "946516305442cba51ffb6c01", 5, 3960, 3);
+        applyItems.AssortProcessor("5c0647fdd443bc2504c2d371", "5e8798197d76ce668b83e84d", "51be02f0c152be78e2143ffb", 5, 3960, 3);
+        applyItems.AssortProcessor("5c0647fdd443bc2504c2d371", "4cc2529d8711f4aa22315ffa", "1e21edc4e2f067d2a2f051b7", 5, 3960, 3);
+        applyItems.AssortProcessor("5c0647fdd443bc2504c2d371", "8c4d94ec908ddd3fa01ca6f6", "082ae99aa02ea03d5f4f44fe", 5, 3960, 3);
+        applyItems.AssortProcessor("5c0647fdd443bc2504c2d371", "75c571c4b1155f3a4d1ffd9d", "9d4fac0cbe9e70cb015b08bc", 5, 3960, 3);
 
         // WTT-Armory compatibility: XM109 experimental combined mag (Jaeger)
         if (cfgPath?.EnableWTTArmoryMags != false)
         {
             applyItems.AssortProcessor("5c0647fdd443bc2504c2d371", "116be05f63e6209cd212f676", "f31d4907896dcda46545ca61", 5, 3960, 3);
         }
+
+        // Belt-fed machine guns (M60, PK family) and the AK-50 (Jaeger). Only sold if the mag was created.
+        if (AddItemsMagsHelper.CreatedOptionalMags.Contains("e625ac7f07490228d7d75077"))
+            applyItems.AssortProcessor("5c0647fdd443bc2504c2d371", "e625ac7f07490228d7d75077", "297fda9ebe232f6b9d036e01", 5, 3960, 3);
+        if (AddItemsMagsHelper.CreatedOptionalMags.Contains("3da1aabb1a94da692638d445"))
+            applyItems.AssortProcessor("5c0647fdd443bc2504c2d371", "3da1aabb1a94da692638d445", "0f848c50cdc139f9eaa294ad", 5, 3960, 3);
+        if (AddItemsMagsHelper.CreatedOptionalMags.Contains("dc1b7f216305ab1189da57ab"))
+            applyItems.AssortProcessor("5c0647fdd443bc2504c2d371", "dc1b7f216305ab1189da57ab", "0c0e14933f879a9eb87c034b", 5, 3960, 3);
 
         // Vanilla IWI Uzi Pro SMG/Pistol compatibility (Jaeger)
         applyItems.AssortProcessor("5c0647fdd443bc2504c2d371", "ea39bec60781093b3ee0ce2b", "bbfcbf3ff6f04985c139d089", 5, 3960, 3);
@@ -316,7 +321,6 @@ public class Olympus(
         public int MalfunctionChance { get; set; }
         public bool SetAllMagsLoyaltyLevelOne { get; set; }
         public bool EnableWTTArmoryMags { get; set; } = true;
-        public bool EnableWTTBackportMags { get; set; } = true;
 
         // Blacklist Config
         public bool BlacklistStimsFromBots { get; set; }

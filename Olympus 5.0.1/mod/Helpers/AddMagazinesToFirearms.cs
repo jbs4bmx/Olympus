@@ -2,8 +2,10 @@ using SPTarkov.Common.Logger;
 using SPTarkov.DI.Annotations;
 using SPTarkov.Server.Core.DI;
 using SPTarkov.Server.Core.Helpers.Server;
+using SPTarkov.Server.Core.Models.Common;
 using SPTarkov.Server.Core.Models.Spt.Tables;
 using System.Text.Json;
+using TemplateItem = SPTarkov.Server.Core.Models.Eft.Common.Tables.TemplateItem;
 
 namespace MountOlympus.Helpers
 {
@@ -87,11 +89,45 @@ namespace MountOlympus.Helpers
                         }
                     }
                 }
+
+                // Debug helper: list every firearm that takes a magazine but has no Olympus mag assigned.
+                var cfg = modHelper.GetJsonDataFromFile<MountOlympus.Olympus.ModConfig>(modPath, "MOConfig.jsonc");
+                if (cfg?.EnableDebugLogging == true)
+                    ReportUncoveredFirearms(items, doc.RootElement, magSlotName);
             }
             catch (Exception ex)
             {
                 logger.Error($"[Olympus][AddMagazinesToFirearms] Error: {ex.Message}");
             }
+        }
+            private void ReportUncoveredFirearms(Dictionary<MongoId, TemplateItem> items, JsonElement root, string magSlotName)
+        {
+            const string weaponBase = "5422acb9af1c889c16000029";
+            var covered = new HashSet<string>(root.EnumerateObject().Select(p => p.Name));
+            var missing = new List<string>();
+
+            foreach (var (id, item) in items)
+            {
+                if (item.Properties?.Slots == null || !item.Properties.Slots.Any(sl => sl.Name == magSlotName))
+                    continue;
+
+                // Walk up the parent chain to confirm it's a weapon
+                var cur = item.Parent;
+                var isWeapon = false;
+                for (var depth = 0; depth < 12 && items.TryGetValue(cur, out var par); depth++)
+                {
+                    if (par.Id.ToString() == weaponBase) { isWeapon = true; break; }
+                    cur = par.Parent;
+                }
+                if (!isWeapon && cur.ToString() != weaponBase) continue;
+
+                if (!covered.Contains(id.ToString()))
+                    missing.Add($"{id} ({item.Name})");
+            }
+
+            logger.Info($"[Olympus][AddMagazinesToFirearms] Firearms with a magazine slot and no Olympus mags: {missing.Count}");
+            foreach (var m in missing.OrderBy(x => x))
+                logger.Info($"[Olympus][AddMagazinesToFirearms]   uncovered: {m}");
         }
     }
 }

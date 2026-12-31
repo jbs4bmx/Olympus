@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "H:\\tarky mod builds\\Olympus-5.0-config-update\\MountOlympus\\MountOlympus.csproj": {}
+    "H:\\tarky mod builds\\Olympus-5.0-newlook2\\MountOlympus\\MountOlympus.csproj": {}
   },
   "projects": {
-    "H:\\tarky mod builds\\Olympus-5.0-config-update\\MountOlympus\\MountOlympus.csproj": {
+    "H:\\tarky mod builds\\Olympus-5.0-newlook2\\MountOlympus\\MountOlympus.csproj": {
       "version": "5.0.0",
       "restore": {
-        "projectUniqueName": "H:\\tarky mod builds\\Olympus-5.0-config-update\\MountOlympus\\MountOlympus.csproj",
+        "projectUniqueName": "H:\\tarky mod builds\\Olympus-5.0-newlook2\\MountOlympus\\MountOlympus.csproj",
         "projectName": "MountOlympus",
-        "projectPath": "H:\\tarky mod builds\\Olympus-5.0-config-update\\MountOlympus\\MountOlympus.csproj",
+        "projectPath": "H:\\tarky mod builds\\Olympus-5.0-newlook2\\MountOlympus\\MountOlympus.csproj",
         "packagesPath": "C:\\Users\\thj14\\.nuget\\packages\\",
-        "outputPath": "H:\\tarky mod builds\\Olympus-5.0-config-update\\MountOlympus\\obj\\",
+        "outputPath": "H:\\tarky mod builds\\Olympus-5.0-newlook2\\MountOlympus\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\thj14\\AppData\\Roaming\\NuGet\\NuGet.Config",

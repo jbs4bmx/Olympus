@@ -1,5 +1,31 @@
 # CHANGE LOG
 
+## [[Version: 5.0.1]
+Changes:
+  * Update: Athena's armor now uses the FORT Redut-M (Prisoner of the Arena) model and covers the whole body.
+  * Update: Hermes' helmet now uses the Atlant Titan Aramid (Rudiarius) model, covers the full head, and works with any ear, eye or face item.
+  * Rename or delete YourServer\SPT_Runtime\user\sptappdata to reflect icon changes
+  * Add: Ares' mags for the M60E4/E6/E6 FDE, PKM/PKP/PKTM and AK-50, sold by Jaeger.
+  * Add: Mag support for the Radian Model 1 and P90 Dragon.
+  * Update: LMG mags (RPD, M249, M60, PK) now hold 500 rounds.
+  * Update: Content Backport weapons are now vanilla in SPT 5.0, so the EnableWTTBackportMags option was removed.
+
+
+## [Version: 5.0.0]
+Changes:
+  * Update: Support SPT 5.0 (SPTushonka). Server packages moved to SPTushonka.* and mod SptVersion set to ~5.0.0.
+  * Add: Ares' magazines for the vanilla IWI Uzi Pro SMG and Pistol (Jaeger, loyalty level 3).
+  * Add: Magazine compatibility for WTT-Armory weapons, WTT Content Backport weapons, CheyTac variants and an experimental XM109 mag.
+  * Add: EnableWTTArmoryMags config option. Set to false if WTT-Armory is not installed (covers Armory and XM109 mags).
+  * Add: EnableWTTBackportMags config option. Set to false if WTT Content Backport is not installed.
+  * Fix: Apollo's CMS now restores destroyed (blackened) limbs. Reworked on a stimulator base: single-use, no HP resource drain, body-part priority, small max-HP penalty on restored limbs.
+  * Fix: SetAllMagsLoyaltyLevelOne now works. All Ares' mags sold by Jaeger are set to loyalty level 1 when enabled.
+  * Fix: Firearms from mods that are not installed no longer stop the rest of the mag-to-firearm associations from being applied.
+  * Fix: Mag-to-firearm association schedules itself after all other mods have loaded (PostLoad).
+ 
+Thanks:
+  * Contributor: FLIGHTxS4L
+
 ## [Version: 4.1.3.10]
 Changes:
   * Add: Support for WTT firearms. (credit: FLIGHTxS4L)
